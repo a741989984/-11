@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考试加油</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        h1 {
+            color: #3a7bd5;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 1.5s infinite, colorChange 8s infinite;
+        }
+
+        .message {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+            animation: shake 3s infinite;
+        }
+
+        .message:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+            animation: textGlow 5s infinite;
+        }
+
+        .highlight {
+            color: #3a7bd5;
+            font-weight: bold;
+            animation: highlightPulse 2s infinite;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 1.5s infinite alternate, moveStar 10s linear infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes colorChange {
+            0% { color: #3a7bd5; }
+            25% { color: #00d2ff; }
+            50% { color: #a8ff78; }
+            75% { color: #ff6b6b; }
+            100% { color: #3a7bd5; }
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(0, 0, 0, 0.1); }
+            50% { text-shadow: 0 0 10px rgba(58, 123, 213, 0.5); }
+            100% { text-shadow: 0 0 5px rgba(0, 0, 0, 0.1); }
+        }
+
+        @keyframes highlightPulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes moveStar {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="container">
+        <h1>考试加油！</h1>
+        <div class="message">
+            <p>亲爱的同学，</p>
+            <p>你已经为这次考试付出了很多努力，</p>
+            <p class="highlight">相信自己，你一定可以做到！</p>
+            <p>保持冷静，发挥出你的最佳水平。</p>
+            <p>好运常伴，加油！</p>
+        </div>
+    </div>
+
+    <script>
+        // 创建闪烁的星星背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = Math.floor(window.innerWidth * window.innerHeight / 500); // 增加星星数量
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+
+                // 随机大小 (1-5px)
+                const size = Math.random() * 4 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+
+                // 随机位置
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+
+                // 随机动画延迟和持续时间
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+
+                // 随机移动方向
+                star.style.setProperty('--move-x', `${Math.random() * 100 - 50}px`);
+                star.style.setProperty('--move-y', `${Math.random() * 100 - 50}px`);
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // 页面加载时创建星星
+        window.addEventListener('load', createStars);
+
+        // 窗口大小改变时重新创建星星
+        window.addEventListener('resize', function() {
+            document.getElementById('stars').innerHTML = '';
+            createStars();
+        });
+    </script>
+</body>
+</html>
